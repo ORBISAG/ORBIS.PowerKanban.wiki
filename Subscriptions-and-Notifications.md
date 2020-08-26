@@ -95,7 +95,7 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
             "$id": "#/properties/messageConfig",
             "type": "object",
             "title": "messageConfig",
-            "description": "A string-string dictionary for defining custom messages that should be shown inside the notifications. The key inside the dictionary is the LCID that the value targets. For defining a catch all, the key 'default' can be used. May contain XTL placeholders in the usual ${{}} style which will be resolved. The starting record for all XTL expressions is the target record of this event.",
+            "description": "A string-string dictionary for defining custom messages that should be shown inside the notifications. The key inside the dictionary is the LCID that the value targets. For defining a catch all, the key 'default' can be used. May contain XTL placeholders in the usual ${{}} style which will be resolved. The starting record for all XTL expressions is always the target record of this event, even when using the parentLookupName property.",
             "default": {},
             "examples": [
                 {
@@ -110,7 +110,7 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
                 "default": {
                     "$id": "#/properties/messageConfig/properties/default",
                     "type": "string",
-                    "title": "default
+                    "title": "default",
                     "description": "A default text which should be used as catch-all when a message in the language of the user being notified is not available."
                     "default": "",
                     "examples": [
@@ -173,3 +173,20 @@ You can achieve this (since v0.9.12) using a [XTL](https://github.com/XRM-OSS/Xr
 }
 ```
 > Above example registered on creation of email entity only creates a notification, when the email is of direction incoming.
+
+### Messages with XTL placeholders
+You might also want to create a notification with a custom message.
+You can use placeholders inside the messageConfig which will be resolved before creating the notifications.
+You can achieve this (since v0.9.12) using a [XTL](https://github.com/XRM-OSS/Xrm-Templating-Language) expression:
+
+```JSON
+{
+    "parentLookupName": "regardingobjectid",
+    "subscriptionLookupName": "oss_incidentid",
+    "notificationLookupName": "oss_incidentid",
+    "notifyCurrentUser": true,
+    "messageConfig": {
+        "default": "A new mail regarding case with number ${{Value('regardingobjectid.ticketnumber')}} has been received"
+    }
+}
+```
