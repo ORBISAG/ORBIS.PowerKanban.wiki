@@ -111,8 +111,8 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
                     "$id": "#/properties/messageConfig/properties/default",
                     "type": "string",
                     "title": "default",
-                    "description": "A default text which should be used as catch-all when a message in the language of the user being notified is not available."
-                    "default": "",
+                    "description": "A default text which should be used as catch-all when a message in the language of the user being notified is not available.",
+                    "default": null,
                     "examples": [
                         "A new mail regarding this case has been received"
                     ]
