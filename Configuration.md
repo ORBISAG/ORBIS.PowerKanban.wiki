@@ -86,7 +86,8 @@ Below JSON schema describes the structure of the configuration:
                     "defaultView": "All Cases",
                     "preventTransitions": false,
                     "fitLanesToScreenWidth": false,
-                    "hideCountOnLane": false
+                    "hideCountOnLane": false,
+                    "defaultOpenHandler": "inline"
                 }
             ],
             "required": [
@@ -184,6 +185,19 @@ Below JSON schema describes the structure of the configuration:
                     "examples": [
                         true
                     ]
+                },
+                "defaultOpenHandler": {
+                    "$id": "#/definitions/boardEntity/properties/defaultOpenHandler",
+                    "type": "string",
+                    "title": "defaultOpenHandler",
+                    "description": "Defines how the arrow button a tile opens a record by default. Defaults to 'inline'",
+                    "default": "inline",
+                    "examples": [
+                        "inline",
+                        "sidebyside",
+                        "modal",
+                        "newwindow"
+                    ]
                 }
             },
             "additionalProperties": true
@@ -204,7 +218,8 @@ Below JSON schema describes the structure of the configuration:
                             "defaultView": "All Tasks",
                             "preventTransitions": false,
                             "fitLanesToScreenWidth": false,
-                            "hideCountOnLane": false
+                            "hideCountOnLane": false,
+                            "defaultOpenHandler": "inline"
                         }
                     ],
                     "required": [
@@ -239,7 +254,8 @@ Below JSON schema describes the structure of the configuration:
                 "defaultView": "All Cases",
                 "preventTransitions": false,
                 "fitLanesToScreenWidth": false,
-                "hideCountOnLane": false
+                "hideCountOnLane": false,
+                "defaultOpenHandler": "inline"
             },
             "secondaryEntity": {
                 "logicalName": "task",
@@ -251,7 +267,8 @@ Below JSON schema describes the structure of the configuration:
                 "defaultView": "All Tasks",
                 "preventTransitions": false,
                 "fitLanesToScreenWidth": false,
-                "hideCountOnLane": false
+                "hideCountOnLane": false,
+                "defaultOpenHandler": "inline"
             },
             "customScriptUrl": "/WebResources/oss_/D365BoardView/js/exampleExternalScript.js"
         }
