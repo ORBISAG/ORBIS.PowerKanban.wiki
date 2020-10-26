@@ -190,7 +190,7 @@ Below JSON schema describes the structure of the configuration:
                     "$id": "#/definitions/boardEntity/properties/defaultOpenHandler",
                     "type": "string",
                     "title": "defaultOpenHandler",
-                    "description": "Defines how the arrow button a tile opens a record by default. Defaults to 'inline'",
+                    "description": "Defines how the arrow button of a tile opens the record by default. Defaults to 'inline'",
                     "default": "inline",
                     "examples": [
                         "inline",
