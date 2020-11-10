@@ -87,7 +87,9 @@ Below JSON schema describes the structure of the configuration:
                     "preventTransitions": false,
                     "fitLanesToScreenWidth": false,
                     "hideCountOnLane": false,
-                    "defaultOpenHandler": "inline"
+                    "defaultOpenHandler": "inline",
+                    "hiddenLanes": null,
+                    "visibleLanes": null
                 }
             ],
             "required": [
@@ -198,6 +200,26 @@ Below JSON schema describes the structure of the configuration:
                         "modal",
                         "newwindow"
                     ]
+                },
+                "visibleLanes": {
+                    "$id": "#/definitions/boardEntity/properties/visibleLanes",
+                    "type": "Array",
+                    "title": "visibleLanes",
+                    "description": "Defines which lane option values should be shown on the board. All are shown if none are set. Can be combined with hiddenLanes",
+                    "default": "null",
+                    "examples": [
+                        [1, 2, 3]
+                    ]
+                },
+                "hiddenLanes": {
+                    "$id": "#/definitions/boardEntity/properties/hiddenLanes",
+                    "type": "Array",
+                    "title": "hiddenLanes",
+                    "description": "Defines which lane option values should be hidden on the board. All are shown if none are set. Can be combined with visibleLanes",
+                    "default": "null",
+                    "examples": [
+                        [1, 2, 3]
+                    ]
                 }
             },
             "additionalProperties": true
@@ -219,7 +241,9 @@ Below JSON schema describes the structure of the configuration:
                             "preventTransitions": false,
                             "fitLanesToScreenWidth": false,
                             "hideCountOnLane": false,
-                            "defaultOpenHandler": "inline"
+                            "defaultOpenHandler": "inline",
+                            "hiddenLanes": null,
+                            "visibleLanes": null
                         }
                     ],
                     "required": [
