@@ -1,6 +1,7 @@
 ## Basic Configuration
 - Create at least one "PowerKanban Config" record for each entity where you want to use PowerKanban. Give it a unique name and enter a configuration json such as the following into the value field. The "Entity Logical Name" field should be filled with the logical name (all lower case) of the entity which your PowerKanban Config should be used with.
 - Enable the PCF control for the entity you like and pass the unique name of the PowerKanban config you created as 'configName' property inside the PCF control if you want to use this config on start automatically. If you don't pass one, the kanban board will load with the config selector by default.
+- For all examples below, the lookups on the notification or subscription entity can be created yourself in your environment. There is a D365PowerKanbanSamples solution in every release, which contains the demo lookups which are used in the examples below. You can create these yourself with your own publisher and just replace the field names where they are used.
 
 ## Examples
 
