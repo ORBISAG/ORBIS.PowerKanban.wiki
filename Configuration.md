@@ -90,7 +90,10 @@ Below JSON schema describes the structure of the configuration:
                     "hideCountOnLane": false,
                     "defaultOpenHandler": "inline",
                     "hiddenLanes": null,
-                    "visibleLanes": null
+                    "visibleLanes": null,
+                    "emailSubscriptionsEnabled": false,
+                    "emailNotificationsSender": { Id: "someId", LogicalName: "queue" },
+                    "styleCallback": "boardViewExtender.styleCallback"
                 }
             ],
             "required": [
@@ -204,7 +207,7 @@ Below JSON schema describes the structure of the configuration:
                 },
                 "visibleLanes": {
                     "$id": "#/definitions/boardEntity/properties/visibleLanes",
-                    "type": "Array",
+                    "type": "array",
                     "title": "visibleLanes",
                     "description": "Defines which lane option values should be shown on the board. All are shown if none are set. Can be combined with hiddenLanes",
                     "default": "null",
@@ -214,16 +217,81 @@ Below JSON schema describes the structure of the configuration:
                 },
                 "hiddenLanes": {
                     "$id": "#/definitions/boardEntity/properties/hiddenLanes",
-                    "type": "Array",
+                    "type": "array",
                     "title": "hiddenLanes",
                     "description": "Defines which lane option values should be hidden on the board. All are shown if none are set. Can be combined with visibleLanes",
                     "default": "null",
                     "examples": [
                         [1, 2, 3]
                     ]
+                },
+                "visibleViews": {
+                    "$id": "#/definitions/boardEntity/properties/visibleViews",
+                    "type": "array",
+                    "title": "visibleViews",
+                    "description": "Defines which views should be shown on the board. All are shown if none are set. Can be combined with hiddenViews. Can be used with view names and view ids",
+                    "default": "null",
+                    "examples": [
+                        ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
+                    ]
+                },
+                "hiddenViews": {
+                    "$id": "#/definitions/boardEntity/properties/hiddenViews",
+                    "type": "array",
+                    "title": "hiddenViews",
+                    "description": "Defines which views should be hidden on the board. All are shown if none are set. Can be combined with visibleViews",
+                    "default": "null",
+                    "examples": [
+                        ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
+                    ]
+                },
+                "emailSubscriptionsEnabled": {
+                    "$id": "#/definitions/boardEntity/properties/emailSubscriptionsEnabled",
+                    "type": "boolean",
+                    "title": "emailSubscriptionsEnabled",
+                    "description": "Set this to true for allowing users to optin to receiving notifications as emails as well. Configure emailSubscriptionsSender as well for specifying the sender of the notifications, otherwise the emails will have the users who should be notified as sender as well as receiver.",
+                    "default": false,
+                    "examples": [
+                        true
+                    ]
+                },
+                "emailNotificationsSender": {
+                    "$id": "#/definitions/boardEntity/properties/emailNotificationsSender",
+                    "type": "object",
+                    "title": "emailNotificationsSender",
+                    "description": "Defines the sender of email notifications when emailSubscriptionsEnabled is true and users subscribed with email opt-in. JSON representation of an EntityReference which will be used as sender of the created emails",
+                    "default": null,
+                    "examples": [
+                        {"Id": "a79cb7fe-ff9e-405b-be68-71de7d0b1031", "LogicalName": "queue" }
+                    ],
+                    "required": [
+                        "Id",
+                        "LogicalName"
+                    ],
+                    "properties": {
+                        "Id": {
+                            "$id": "#/properties/emailNotificationsSender/properties/Id",
+                            "type": "string",
+                            "title": "Id",
+                            "description": "Id of the sending record",
+                            "default": null,
+                            "examples": [
+                                "a79cb7fe-ff9e-405b-be68-71de7d0b1031"
+                            ]
+                        },
+                        "LogicalName": {
+                            "$id": "#/properties/emailNotificationsSender/properties/LogicalName",
+                            "type": "string",
+                            "title": "LogicalName",
+                            "description": "LogicalNameof the sending record",
+                            "default": null,
+                            "examples": [
+                                "queue"
+                            ]
+                         }
+                     }
                 }
-            },
-            "additionalProperties": true
+            }
         },
         "secondaryBoardEntity": {
             "allOf": [
