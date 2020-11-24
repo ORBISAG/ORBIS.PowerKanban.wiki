@@ -172,7 +172,7 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
             ],
             "properties": {
                 "default": {
-                    "$id": "#/properties/messageConfig/properties/default",
+                    "$id": "#/properties/globalNotificationConfig/properties/default",
                     "type": "string",
                     "title": "default",
                     "description": "A default text which should be used if no text matches the LCID of the user to be notified",
