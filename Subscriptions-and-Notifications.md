@@ -33,6 +33,12 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
             "xtlCondition": "IsEqual(Value('directioncode'), false)",
             "messageConfig": {
                 "default": "A new mail regarding this case has been received"
+            },
+            "emailLocaleConfig": {
+                "default": "new_task_for_incident"
+            },
+            "globalNotificationConfig": {
+                "default": "New tasks regarding cases have been created, click to open"
             }
         }
     ],
@@ -115,6 +121,64 @@ You need to configure the Xrm.Oss.PowerKanban.CreateNotification plugin with new
                     "default": null,
                     "examples": [
                         "A new mail regarding this case has been received"
+                    ]
+                }
+            },
+            "additionalProperties": true
+        },
+        "emailLocaleConfig": {
+            "$id": "#/properties/emailLocaleConfig",
+            "type": "object",
+            "title": "emailLocaleConfig",
+            "description": "A string-string dictionary for defining which Xrm-Html-Templating template to use for a given LCID, or default as fallback for all not explicitly defined LCIDs. Each value has to be the unique name of an existing HTML Template. Do not define anything for using a default text.",
+            "default": null,
+            "examples": [
+                {
+                    "default": "new_task_for_incident_en_us",
+                    "1031": "new_task_for_incident_de_de"
+                }
+            ],
+            "required": [
+                "default"
+            ],
+            "properties": {
+                "default": {
+                    "$id": "#/properties/emailLocaleConfig/properties/default",
+                    "type": "string",
+                    "title": "default",
+                    "description": "Default template which should be used if no template matches the LCID of the user to be notified",
+                    "default": null,
+                    "examples": [
+                        "new_task_for_incident_en_us"
+                    ]
+                }
+            },
+            "additionalProperties": true
+        },
+        "globalNotificationConfig": {
+            "$id": "#/properties/globalNotificationConfig",
+            "type": "object",
+            "title": "globalNotificationConfig",
+            "description": "A string-string dictionary for defining localized messages that should be displayed for users inside the global notification bar. If left out, global notifications are not shown.",
+            "default": null,
+            "examples": [
+                {
+                    "default": "New tasks regarding cases have been created, click to open",
+                    "1031": "Neue Aufgaben bezüglich Anfragen wurden erstellt, klicken Sie um diese zu öffnen"
+                }
+            ],
+            "required": [
+                "default"
+            ],
+            "properties": {
+                "default": {
+                    "$id": "#/properties/messageConfig/properties/default",
+                    "type": "string",
+                    "title": "default",
+                    "description": "A default text which should be used if no text matches the LCID of the user to be notified",
+                    "default": null,
+                    "examples": [
+                        "New tasks regarding cases have been created, click to open"
                     ]
                 }
             },
