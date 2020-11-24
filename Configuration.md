@@ -92,7 +92,7 @@ Below JSON schema describes the structure of the configuration:
                     "hiddenLanes": null,
                     "visibleLanes": null,
                     "emailSubscriptionsEnabled": false,
-                    "emailNotificationsSender": { Id: "someId", LogicalName: "queue" },
+                    "emailNotificationsSender": { "Id": "someId", "LogicalName": "queue" },
                     "styleCallback": "boardViewExtender.styleCallback"
                 }
             ],
