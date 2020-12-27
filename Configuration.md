@@ -383,7 +383,7 @@ Below JSON schema describes the structure of the configuration:
             ]
         }
     },
-    "additionalProperties": true
+    "additionalProperties": false
 }
 ```
 > Hint: You can compare your config json to this schema on a validator such as https://www.jsonschemavalidator.net/
