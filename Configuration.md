@@ -149,7 +149,7 @@ Below JSON schema describes the structure of the configuration:
                     "examples": [
                         "boardViewExtender.onStateTransition"
                     ]
-                }
+                },
                 "preventTransitions": {
                     "$id": "#/definitions/boardEntity/properties/preventTransitions",
                     "type": "boolean",
