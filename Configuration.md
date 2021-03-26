@@ -84,7 +84,6 @@ Below JSON schema describes the structure of the configuration:
                     "subscriptionLookup": "oss_incidentid",
                     "notificationLookup": "oss_incidentid",
                     "transitionCallback": "boardViewExtender.onStateTransition",
-                    "defaultView": "All Cases",
                     "preventTransitions": false,
                     "fitLanesToScreenWidth": false,
                     "hideCountOnLane": false,
@@ -150,18 +149,7 @@ Below JSON schema describes the structure of the configuration:
                     "examples": [
                         "boardViewExtender.onStateTransition"
                     ]
-                },
-                "defaultView": {
-                    "$id": "#/definitions/boardEntity/properties/defaultView",
-                    "type": "string",
-                    "title": "defaultView",
-                    "description": "Provide a default view which will be selected initially. You can either pass the view name or the ID (without curly brackets). Case is ignored in all scenarios.",
-                    "default": "First fetched view",
-                    "examples": [
-                        "All Cases",
-                        "2B5F5A5D-2D23-4FE7-AA58-E77995368AE7"
-                    ]
-                },
+                }
                 "preventTransitions": {
                     "$id": "#/definitions/boardEntity/properties/preventTransitions",
                     "type": "boolean",
@@ -223,26 +211,6 @@ Below JSON schema describes the structure of the configuration:
                     "default": "null",
                     "examples": [
                         [1, 2, 3]
-                    ]
-                },
-                "visibleViews": {
-                    "$id": "#/definitions/boardEntity/properties/visibleViews",
-                    "type": "array",
-                    "title": "visibleViews",
-                    "description": "Defines which views should be shown on the board. All are shown if none are set. Can be combined with hiddenViews. Can be used with view names and view ids",
-                    "default": "null",
-                    "examples": [
-                        ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
-                    ]
-                },
-                "hiddenViews": {
-                    "$id": "#/definitions/boardEntity/properties/hiddenViews",
-                    "type": "array",
-                    "title": "hiddenViews",
-                    "description": "Defines which views should be hidden on the board. All are shown if none are set. Can be combined with visibleViews",
-                    "default": "null",
-                    "examples": [
-                        ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
                     ]
                 },
                 "emailSubscriptionsEnabled": {
@@ -312,7 +280,9 @@ Below JSON schema describes the structure of the configuration:
                             "hideCountOnLane": false,
                             "defaultOpenHandler": "inline",
                             "hiddenLanes": null,
-                            "visibleLanes": null
+                            "visibleLanes": null,
+                            "visibleViews": ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"],
+                            "hiddenViews": ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
                         }
                     ],
                     "required": [
@@ -330,6 +300,37 @@ Below JSON schema describes the structure of the configuration:
                             "examples": [
                                 "regardingobjectid"
                             ]
+                        },
+                        "defaultView": {
+                            "$id": "#/definitions/boardEntity/properties/defaultView",
+                            "type": "string",
+                            "title": "defaultView",
+                            "description": "Provide a default view which will be selected initially. You can either pass the view name or the ID (without curly brackets). Case is ignored in all scenarios.",
+                            "default": "First fetched view",
+                            "examples": [
+                                "All Cases",
+                                "2B5F5A5D-2D23-4FE7-AA58-E77995368AE7"
+                            ]
+                        },
+                        "visibleViews": {
+                            "$id": "#/definitions/boardEntity/properties/visibleViews",
+                            "type": "array",
+                            "title": "visibleViews",
+                            "description": "Defines which views should be shown on the board. All are shown if none are set. Can be combined with hiddenViews. Can be used with view names and view ids",
+                            "default": "null",
+                            "examples": [
+                                ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
+                            ]
+                        },
+                        "hiddenViews": {
+                            "$id": "#/definitions/boardEntity/properties/hiddenViews",
+                            "type": "array",
+                            "title": "hiddenViews",
+                            "description": "Defines which views should be hidden on the board. All are shown if none are set. Can be combined with visibleViews",
+                            "default": "null",
+                            "examples": [
+                                ["My active accounts", "a79cb7fe-ff9e-405b-be68-71de7d0b1031"]
+                            ]
                         }
                     }
                 }
@@ -344,7 +345,6 @@ Below JSON schema describes the structure of the configuration:
                 "subscriptionLookup": "oss_incidentid",
                 "notificationLookup": "oss_incidentid",
                 "transitionCallback": "boardViewExtender.onStateTransition",
-                "defaultView": "All Cases",
                 "preventTransitions": false,
                 "fitLanesToScreenWidth": false,
                 "hideCountOnLane": false,
@@ -380,6 +380,26 @@ Below JSON schema describes the structure of the configuration:
             "default": "",
             "examples": [
                 "/WebResources/oss_/D365BoardView/js/exampleExternalScript.js"
+            ]
+        },
+        "cachingEnabled": {
+            "$id": "#/properties/cachingEnabled",
+            "type": "boolean",
+            "title": "cachingEnabled",
+            "description": "Whether to cache metadata to speed up loading times. Should be enabled on prod and disabled on dev. Cached data is stored in session storage, so when closing the browser completely, cache will be cleared.",
+            "default": false,
+            "examples": [
+                true
+            ]
+        },
+        "defaultDisplayState": {
+            "$id": "#/properties/defaultDisplayState",
+            "type": "string",
+            "title": "defaultDisplayState",
+            "description": "Default display state to use when loading the board. Either 'simple' or 'advanced'",
+            "default": "simple",
+            "examples": [
+                "simple", "advanced"
             ]
         }
     },
