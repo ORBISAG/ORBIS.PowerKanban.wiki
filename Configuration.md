@@ -382,6 +382,16 @@ Below JSON schema describes the structure of the configuration:
                 "/WebResources/oss_/D365BoardView/js/exampleExternalScript.js"
             ]
         },
+        "customStyleUrl": {
+            "$id": "#/properties/customStyleUrl",
+            "type": "string",
+            "title": "customStyleUrl",
+            "description": "Define url to a web resource with custom css for customizing some styling topics",
+            "default": "",
+            "examples": [
+                "/WebResources/oss_/D365BoardView/css/exampleExternalScript.css"
+            ]
+        },
         "cachingEnabled": {
             "$id": "#/properties/cachingEnabled",
             "type": "boolean",
