@@ -92,7 +92,8 @@ Below JSON schema describes the structure of the configuration:
                     "visibleLanes": null,
                     "emailSubscriptionsEnabled": false,
                     "emailNotificationsSender": { "Id": "someId", "LogicalName": "queue" },
-                    "styleCallback": "boardViewExtender.styleCallback"
+                    "styleCallback": "boardViewExtender.styleCallback",
+                    "persona": "ownerid"
                 }
             ],
             "required": [
@@ -211,6 +212,18 @@ Below JSON schema describes the structure of the configuration:
                     "default": "null",
                     "examples": [
                         [1, 2, 3]
+                    ]
+                },
+                "persona": {
+                    "$id": "#/definitions/boardEntity/properties/persona",
+                    "type": "string",
+                    "title": "persona",
+                    "description": "Defines what is shown as persona on the tile. You can specify 'ownerid' for showing the owner's name. If available, it will even show the corresponding profile picture. Any other property will show an auto generated abbreviated label. Specifying null will hide the persona",
+                    "default": "Primary display attribute of the corresponding entity",
+                    "examples": [
+                        null,
+                        "ownerid",
+                        "title"
                     ]
                 },
                 "emailSubscriptionsEnabled": {
