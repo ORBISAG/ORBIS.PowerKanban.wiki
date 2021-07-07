@@ -43,8 +43,8 @@ window.boardViewExtender.styleCallback = function(context) {
     const style = { borderTop: "3px solid green" };
     
     // oss_duedate is a date field which is included in the card form. All card form data can be found in context.data
-    if (context.data.new_duedate) {
-        const hourDiff = Math.ceil((Date.parse(context.data.new_duedate) - Date.parse(new Date().toISOString())) / (1000*60*60));
+    if (context.data.oss_duedate) {
+        const hourDiff = Math.ceil((Date.parse(context.data.oss_duedate) - Date.parse(new Date().toISOString())) / (1000*60*60));
 
         if (hourDiff < 24) {
             style.borderTop = "3px solid red";
