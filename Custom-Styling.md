@@ -33,8 +33,11 @@ This looks like that:
 
 ## Conditional Styling by JS Callback
 Conditional styling based on the data displayed inside a tile can be implemented using a JS callback.
-For using this, you can create a function that receives the data of every tile to be rendered and according to your business logic returns a JS object with the fluent ui style properties that you want to set:
 
+For using this, you can create a function that receives the data of every tile to be rendered and according to your business logic returns a JS object with the fluent ui style properties that you want to set.
+If you are doing stuff asynchronously, you can return a Promise that resolves to a JS object as well.
+
+Example with synchronous JS object return:
 ```JS
 window.boardViewExtender = {};
 
