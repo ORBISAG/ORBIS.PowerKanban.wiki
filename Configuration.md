@@ -60,7 +60,8 @@
 ```
 
 ## JSON scheme
-Below JSON schema describes the structure of the configuration:
+Below JSON schema describes the structure of the configuration.
+You can always fiddle online with a nice UI in the [JSON Editor online demo](https://t.ly/YWtYC), preloaded with below schema.
 
 ```JSON
 {
